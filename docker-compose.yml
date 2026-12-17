@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: ./backend
+    container_name: task-backend
+    ports:
+      - "5000:5000"
+    env_file:
+      - ./backend/.env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+  frontend:
+    build: ./frontend
+    container_name: task-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - HOST=0.0.0.0
+    depends_on:
+      - backend
